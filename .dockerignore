@@ -1,0 +1,11 @@
+.git
+.github
+.idea
+.vscode
+target
+deploy
+conf.d
+README.md
+LICENSE.txt
+.gitignore
+.dockerignore

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'home')}">
+
+<body>
+
+  <section class="hero-panel">
+    <div class="hero-copy">
+      <p class="eyebrow">Customized open-source showcase</p>
+      <h1 th:text="#{welcome}">Spring PetClinic</h1>
+      <p class="hero-subtitle" th:text="#{dashboardSubtitle}">
+        A customized open-source Spring PetClinic with a cleaner dashboard, improved presentation, and deployment-ready tooling.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" th:href="@{/owners/find}" th:text="#{dashboardPrimaryCta}">Find Owners</a>
+        <a class="btn btn-secondary btn-lg" th:href="@{/vets.html}" th:text="#{dashboardSecondaryCta}">View Veterinarians</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-label">Live workspace</div>
+      <ul>
+        <li><span>Owners</span><strong th:text="${totalClients}">10</strong></li>
+        <li><span>Pets</span><strong th:text="${totalVehicles}">13</strong></li>
+        <li><span>Visits</span><strong th:text="${totalServiceJobs}">4</strong></li>
+        <li><span>Vets</span><strong th:text="${technicianCount}">6</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card">
+      <span class="stat-icon"><i class="fa fa-users"></i></span>
+      <div>
+        <h2 th:text="${totalClients}">10</h2>
+        <p th:text="#{dashboardClients}">Owner Accounts</p>
+      </div>
+    </article>
+    <article class="stat-card">
+      <span class="stat-icon"><i class="fa fa-paw"></i></span>
+      <div>
+        <h2 th:text="${totalVehicles}">13</h2>
+        <p th:text="#{dashboardVehicles}">Pets Registered</p>
+      </div>
+    </article>
+    <article class="stat-card">
+      <span class="stat-icon"><i class="fa fa-stethoscope"></i></span>
+      <div>
+        <h2 th:text="${totalServiceJobs}">4</h2>
+        <p th:text="#{dashboardServiceJobs}">Visits Logged</p>
+      </div>
+    </article>
+    <article class="stat-card">
+      <span class="stat-icon"><i class="fa fa-map-marker"></i></span>
+      <div>
+        <h2 th:text="${totalCities}">5</h2>
+        <p th:text="#{dashboardCoverage}">Cities Served</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="feature-grid">
+    <article class="feature-card">
+      <h3 th:text="#{dashboardFeatureOneTitle}">Trusted CRUD foundation</h3>
+      <p th:text="#{dashboardFeatureOneBody}">
+        Manage owners, pets, and visits with the reliable Spring MVC and JPA flow that makes PetClinic a great learning and demo project.
+      </p>
+    </article>
+    <article class="feature-card">
+      <h3 th:text="#{dashboardFeatureTwoTitle}">Deployment ready</h3>
+      <p th:text="#{dashboardFeatureTwoBody}">
+        Run the app with Docker and support a stronger portfolio story with GitHub Actions based CI/CD and cloud deployment workflows.
+      </p>
+    </article>
+    <article class="feature-card">
+      <h3 th:text="#{dashboardFeatureThreeTitle}">Customized without losing stability</h3>
+      <p th:text="#{dashboardFeatureThreeBody}">
+        The user experience is refreshed while the proven PetClinic structure stays recognizable, maintainable, and safer to extend.
+      </p>
+    </article>
+  </section>
+
+  <section class="page-header compact-header">
+    <div>
+      <p class="eyebrow">Live clinic activity</p>
+      <h2>Recently Added Owners</h2>
+    </div>
+    <a class="btn btn-secondary" th:href="@{/owners/find}">Open Owner Search</a>
+  </section>
+
+  <section class="recent-grid">
+    <article class="recent-card" th:each="owner : ${recentOwners}">
+      <h3 th:text="${owner.firstName + ' ' + owner.lastName}">Owner Name</h3>
+      <p th:text="${owner.city}">City</p>
+      <span th:text="${owner.pets.size()} + ' pets on file'">2 pets on file</span>
+      <a th:href="@{/owners/__${owner.id}__}">View profile</a>
+    </article>
+  </section>
+
+</body>
+
+</html>

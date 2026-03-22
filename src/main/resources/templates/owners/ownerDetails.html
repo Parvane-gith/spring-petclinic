@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<body>
+
+  <section class="page-header inline-header">
+    <div>
+      <p class="eyebrow">Owner detail</p>
+      <h1 th:text="#{ownerInformation}">Owner Information</h1>
+    </div>
+    <div class="action-row">
+      <a th:href="@{__${owner.id}__/edit}" class="btn btn-secondary" th:text="#{editOwner}">Edit Owner</a>
+      <a th:href="@{__${owner.id}__/pets/new}" class="btn btn-primary" th:text="#{addNewPet}">Add New Pet</a>
+    </div>
+  </section>
+
+  <div th:if="${message}" class="alert alert-success">
+    <span th:text="${message}"></span>
+  </div>
+
+  <div th:if="${error}" class="alert alert-danger">
+    <span th:text="${error}"></span>
+  </div>
+
+  <section class="panel-card">
+    <table class="table table-striped detail-table" th:object="${owner}">
+      <tr>
+        <th th:text="#{name}">Name</th>
+        <td><b th:text="*{firstName + ' ' + lastName}"></b></td>
+      </tr>
+      <tr>
+        <th th:text="#{address}">Address</th>
+        <td th:text="*{address}"></td>
+      </tr>
+      <tr>
+        <th th:text="#{city}">City</th>
+        <td th:text="*{city}"></td>
+      </tr>
+      <tr>
+        <th th:text="#{telephone}">Telephone</th>
+        <td th:text="*{telephone}"></td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="page-header compact-header">
+    <h2 th:text="#{petsAndVisits}">Pets and Visits</h2>
+  </section>
+
+  <section class="vehicle-stack">
+    <article class="vehicle-card" th:each="pet : ${owner.pets}">
+      <div class="vehicle-meta">
+        <div>
+          <p class="vehicle-label" th:text="#{pet}">Pet</p>
+          <h3 th:text="${pet.name}"></h3>
+        </div>
+        <div class="vehicle-tags">
+          <span th:text="${pet.type}"></span>
+          <span th:text="${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}"></span>
+        </div>
+      </div>
+
+      <dl class="vehicle-details">
+        <dt th:text="#{birthDate}">Birth Date</dt>
+        <dd th:text="${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}"></dd>
+        <dt th:text="#{type}">Type</dt>
+        <dd th:text="${pet.type}"></dd>
+      </dl>
+
+      <table class="table table-striped service-table">
+        <thead>
+          <tr>
+            <th th:text="#{visitDate}">Visit Date</th>
+            <th th:text="#{description}">Description</th>
+          </tr>
+        </thead>
+        <tr th:each="visit : ${pet.visits}">
+          <td th:text="${#temporals.format(visit.date, 'yyyy-MM-dd')}"></td>
+          <td th:text="${visit?.description}"></td>
+        </tr>
+      </table>
+
+      <div class="action-row">
+        <a class="btn btn-secondary" th:href="@{__${owner.id}__/pets/__${pet.id}__/edit}" th:text="#{editPet}">Edit Pet</a>
+        <a class="btn btn-primary" th:href="@{__${owner.id}__/pets/__${pet.id}__/visits/new}" th:text="#{addVisit}">Add Visit</a>
+      </div>
+    </article>
+  </section>
+
+</body>
+
+</html>

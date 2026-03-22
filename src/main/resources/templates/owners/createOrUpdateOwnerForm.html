@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<body>
+
+  <section class="page-header">
+    <p class="eyebrow">Owner profile</p>
+    <h1 th:with="text=${owner['new']} ? #{addOwner} : #{updateOwner}" th:text="${text}">Add Owner</h1>
+    <p>Capture the owner profile used for clinic communication, pet records, and visit history.</p>
+  </section>
+
+  <section class="panel-card panel-form">
+    <form th:object="${owner}" class="form-horizontal" id="add-owner-form" method="post">
+      <div class="form-group has-feedback">
+        <input th:replace="~{fragments/inputField :: input (#{firstName}, 'firstName', 'text')}" />
+        <input th:replace="~{fragments/inputField :: input (#{lastName}, 'lastName', 'text')}" />
+        <input th:replace="~{fragments/inputField :: input (#{address}, 'address', 'text')}" />
+        <input th:replace="~{fragments/inputField :: input (#{city}, 'city', 'text')}" />
+        <input th:replace="~{fragments/inputField :: input (#{telephone}, 'telephone', 'text')}" />
+      </div>
+      <div class="form-group">
+        <div class="col-sm-offset-2 col-sm-10 action-row">
+          <button th:with="text=${owner['new']} ? #{addOwner} : #{updateOwner}" class="btn btn-primary" type="submit"
+            th:text="${text}">Add Owner</button>
+          <a class="btn btn-secondary" th:href="@{/owners/find}">Back to Search</a>
+        </div>
+      </div>
+    </form>
+  </section>
+</body>
+
+</html>

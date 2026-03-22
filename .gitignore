@@ -1,0 +1,35 @@
+# Maven build output
+target/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Eclipse / STS
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+bin/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# OS / misc
+.DS_Store
+Thumbs.db

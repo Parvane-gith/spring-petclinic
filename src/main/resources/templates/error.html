@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'error')}">
+
+<body>
+  <section class="panel-card error-shell">
+    <p class="eyebrow">Clinic status</p>
+    <h1 th:text="#{somethingHappened}">Something happened...</h1>
+
+    <p th:switch="${status}">
+      <span th:case="404" th:text="#{error.404}">The requested page was not found.</span>
+      <span th:case="500" th:text="#{error.500}">An internal server error occurred.</span>
+      <span th:case="*" th:text="#{error.general}">An unexpected error occurred.</span>
+    </p>
+
+    <p th:text="${message}">Exception message</p>
+    <div class="action-row">
+      <a class="btn btn-primary" th:href="@{/}">Return Home</a>
+      <a class="btn btn-secondary" th:href="@{/owners/find}">Open Owner Search</a>
+    </div>
+  </section>
+</body>
+
+</html>
