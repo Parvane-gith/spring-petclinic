@@ -19,6 +19,7 @@ package org.springframework.samples.petclinic.system;
 import java.util.List;
 
 import org.springframework.samples.petclinic.owner.Owner;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,10 +29,10 @@ import jakarta.persistence.EntityManager;
 @Controller
 class WelcomeController {
 
-	private final EntityManager entityManager;
+	private final ObjectProvider<EntityManager> entityManagerProvider;
 
-	WelcomeController(EntityManager entityManager) {
-		this.entityManager = entityManager;
+	WelcomeController(ObjectProvider<EntityManager> entityManagerProvider) {
+		this.entityManagerProvider = entityManagerProvider;
 	}
 
 	@GetMapping("/")
@@ -46,11 +47,19 @@ class WelcomeController {
 	}
 
 	private long count(String jpql) {
-		return this.entityManager.createQuery(jpql, Long.class).getSingleResult();
+		EntityManager entityManager = this.entityManagerProvider.getIfAvailable();
+		if (entityManager == null) {
+			return 0;
+		}
+		return entityManager.createQuery(jpql, Long.class).getSingleResult();
 	}
 
 	private List<Owner> recentOwners() {
-		return this.entityManager.createQuery("select o from Owner o order by o.id desc", Owner.class)
+		EntityManager entityManager = this.entityManagerProvider.getIfAvailable();
+		if (entityManager == null) {
+			return List.of();
+		}
+		return entityManager.createQuery("select o from Owner o order by o.id desc", Owner.class)
 			.setMaxResults(4)
 			.getResultList();
 	}

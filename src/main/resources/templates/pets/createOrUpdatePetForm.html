@@ -5,12 +5,12 @@
 <body>
 
   <section class="page-header">
-    <p class="eyebrow">Pet record</p>
+    <p class="eyebrow" th:text="#{petRecordEyebrow}">Pet record</p>
     <h1>
       <th:block th:if="${pet['new']}" th:text="#{new}">New </th:block>
       <span th:text="#{pet}">Pet</span>
     </h1>
-    <p>Add or update the pet profile used for appointments, owner history, and visit tracking.</p>
+    <p th:text="#{petRecordDescription}">Add or update the pet profile used for appointments, owner history, and visit tracking.</p>
   </section>
 
   <section class="panel-card panel-form">
@@ -31,7 +31,7 @@
         <div class="col-sm-offset-2 col-sm-10 action-row">
           <button th:with="text=${pet['new']} ? #{addNewPet} : #{editPet}" class="btn btn-primary" type="submit"
             th:text="${text}">Add Pet</button>
-          <a class="btn btn-secondary" th:href="@{/owners/__${owner.id}__}">Back to Owner</a>
+          <a class="btn btn-secondary" th:href="@{/owners/__${owner.id}__}" th:text="#{backToOwner}">Back to Owner</a>
         </div>
       </div>
     </form>

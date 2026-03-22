@@ -5,9 +5,9 @@
 <body>
 
   <section class="page-header">
-    <p class="eyebrow">Owner profile</p>
+    <p class="eyebrow" th:text="#{ownerProfileEyebrow}">Owner profile</p>
     <h1 th:with="text=${owner['new']} ? #{addOwner} : #{updateOwner}" th:text="${text}">Add Owner</h1>
-    <p>Capture the owner profile used for clinic communication, pet records, and visit history.</p>
+    <p th:text="#{ownerProfileDescription}">Capture the owner profile used for clinic communication, pet records, and visit history.</p>
   </section>
 
   <section class="panel-card panel-form">
@@ -23,7 +23,7 @@
         <div class="col-sm-offset-2 col-sm-10 action-row">
           <button th:with="text=${owner['new']} ? #{addOwner} : #{updateOwner}" class="btn btn-primary" type="submit"
             th:text="${text}">Add Owner</button>
-          <a class="btn btn-secondary" th:href="@{/owners/find}">Back to Search</a>
+          <a class="btn btn-secondary" th:href="@{/owners/find}" th:text="#{backToSearch}">Back to Search</a>
         </div>
       </div>
     </form>

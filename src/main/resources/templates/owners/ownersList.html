@@ -6,10 +6,10 @@
 
   <section class="page-header inline-header">
     <div>
-      <p class="eyebrow">Search results</p>
+      <p class="eyebrow" th:text="#{searchResultsEyebrow}">Search results</p>
       <h1 th:text="#{owners}">Owners</h1>
     </div>
-    <a class="btn btn-secondary" th:href="@{/owners/find}">New Search</a>
+    <a class="btn btn-secondary" th:href="@{/owners/find}" th:text="#{newSearch}">New Search</a>
   </section>
 
   <section class="panel-card">

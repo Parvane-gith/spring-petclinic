@@ -4,19 +4,18 @@
 
 <body>
   <section class="panel-card error-shell">
-    <p class="eyebrow">Clinic status</p>
-    <h1 th:text="#{somethingHappened}">Something happened...</h1>
-
-    <p th:switch="${status}">
-      <span th:case="404" th:text="#{error.404}">The requested page was not found.</span>
-      <span th:case="500" th:text="#{error.500}">An internal server error occurred.</span>
-      <span th:case="*" th:text="#{error.general}">An unexpected error occurred.</span>
-    </p>
+    <p class="eyebrow" th:text="#{errorEyebrow}">Clinic status</p>
+    <h2 th:text="#{somethingHappened}">Something happened...</h2>
 
     <p th:text="${message}">Exception message</p>
+    <div th:switch="${status}">
+      <p th:case="404" th:text="#{error.404}">The requested page was not found.</p>
+      <p th:case="500" th:text="#{error.500}">An internal server error occurred.</p>
+      <p th:case="*" th:text="#{error.general}">An unexpected error occurred.</p>
+    </div>
     <div class="action-row">
-      <a class="btn btn-primary" th:href="@{/}">Return Home</a>
-      <a class="btn btn-secondary" th:href="@{/owners/find}">Open Owner Search</a>
+      <a class="btn btn-primary" th:href="@{/}" th:text="#{returnHome}">Return Home</a>
+      <a class="btn btn-secondary" th:href="@{/owners/find}" th:text="#{openOwnerSearch}">Open Owner Search</a>
     </div>
   </section>
 </body>

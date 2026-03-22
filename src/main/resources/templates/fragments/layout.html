@@ -23,8 +23,8 @@
       <a class="navbar-brand brand-mark" th:href="@{/}">
         <span class="brand-icon"><i class="fa fa-heartbeat"></i></span>
         <div class="brand-copy">
-          <strong>Spring PetClinic</strong>
-          <small>Customized open-source edition</small>
+          <strong th:text="#{brandTitle}">Spring PetClinic</strong>
+          <small th:text="#{brandSubtitle}">Customized open-source edition</small>
         </div>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navbar">
@@ -71,8 +71,8 @@
 
       <footer class="app-footer">
         <div>
-          <strong>Spring PetClinic</strong>
-          <span>Spring Boot, MySQL, Docker, GitHub Actions</span>
+          <strong th:text="#{footerTitle}">Spring PetClinic</strong>
+          <span th:text="#{footerTechStack}">Spring Boot, MySQL, Docker, GitHub Actions</span>
         </div>
       </footer>
     </div>

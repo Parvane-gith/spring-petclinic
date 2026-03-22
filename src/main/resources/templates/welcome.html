@@ -6,7 +6,7 @@
 
   <section class="hero-panel">
     <div class="hero-copy">
-      <p class="eyebrow">Customized open-source showcase</p>
+      <p class="eyebrow" th:text="#{welcomeEyebrow}">Customized open-source showcase</p>
       <h1 th:text="#{welcome}">Spring PetClinic</h1>
       <p class="hero-subtitle" th:text="#{dashboardSubtitle}">
         A customized open-source Spring PetClinic with a cleaner dashboard, improved presentation, and deployment-ready tooling.
@@ -17,12 +17,12 @@
       </div>
     </div>
     <div class="hero-card">
-      <div class="hero-card-label">Live workspace</div>
+      <div class="hero-card-label" th:text="#{dashboardLiveWorkspace}">Live workspace</div>
       <ul>
-        <li><span>Owners</span><strong th:text="${totalClients}">10</strong></li>
-        <li><span>Pets</span><strong th:text="${totalVehicles}">13</strong></li>
-        <li><span>Visits</span><strong th:text="${totalServiceJobs}">4</strong></li>
-        <li><span>Vets</span><strong th:text="${technicianCount}">6</strong></li>
+        <li><span th:text="#{owners}">Owners</span><strong th:text="${totalClients}">10</strong></li>
+        <li><span th:text="#{pets}">Pets</span><strong th:text="${totalVehicles}">13</strong></li>
+        <li><span th:text="#{visits}">Visits</span><strong th:text="${totalServiceJobs}">4</strong></li>
+        <li><span th:text="#{vets}">Vets</span><strong th:text="${technicianCount}">6</strong></li>
       </ul>
     </div>
   </section>
@@ -81,18 +81,18 @@
 
   <section class="page-header compact-header">
     <div>
-      <p class="eyebrow">Live clinic activity</p>
-      <h2>Recently Added Owners</h2>
+      <p class="eyebrow" th:text="#{recentOwnersEyebrow}">Live clinic activity</p>
+      <h2 th:text="#{recentOwnersTitle}">Recently Added Owners</h2>
     </div>
-    <a class="btn btn-secondary" th:href="@{/owners/find}">Open Owner Search</a>
+    <a class="btn btn-secondary" th:href="@{/owners/find}" th:text="#{openOwnerSearch}">Open Owner Search</a>
   </section>
 
   <section class="recent-grid">
     <article class="recent-card" th:each="owner : ${recentOwners}">
       <h3 th:text="${owner.firstName + ' ' + owner.lastName}">Owner Name</h3>
       <p th:text="${owner.city}">City</p>
-      <span th:text="${owner.pets.size()} + ' pets on file'">2 pets on file</span>
-      <a th:href="@{/owners/__${owner.id}__}">View profile</a>
+      <span th:text="#{petsOnFile(${owner.pets.size()})}">2 pets on file</span>
+      <a th:href="@{/owners/__${owner.id}__}" th:text="#{viewProfile}">View profile</a>
     </article>
   </section>
 
